@@ -1,32 +1,53 @@
-# Eval Splitter
+# eval-splitter
 
-![Eval Splitter cover](assets/readme-cover.svg)
+Splits an LLM evaluation dataset into train, validation, and test files while keeping category proportions.
 
-Create deterministic stratified splits for LLM evaluation JSONL datasets.
+The same seed always gives the same split, and repeated text across splits is reported as leakage.
 
-`Python`
+## Install
 
-## Start here
+Requires Python 3.11 or newer.
 
 ```bash
 git clone https://github.com/mertefekurt/eval-splitter.git
 cd eval-splitter
-python -m pip install -e ".[dev]"
-eval-splitter examples/eval.jsonl
+python -m pip install .
 ```
 
-## Project map
+## Example
+
+```bash
+eval-splitter examples/eval.jsonl --out-dir splits --ratios 50,25,25
+```
 
 ```text
-.github/        CI workflow
-examples/       sample inputs
-src/            package source
-tests/          test coverage
-.gitignore      project file
+# eval-splitter report
+
+## Counts
+
+- train: 3
+- validation: 0
+- test: 3
+
+## Leakage
+
+- none
 ```
 
-## Repository
+## Details
 
-[Open the source on GitHub →](https://github.com/mertefekurt/eval-splitter)
+- `--strata-field` picks the field used to balance the splits.
+- `--ratios` sets train, validation, and test percentages.
+- `--seed` changes the split, and `--fail-on-leakage` makes leakage an error.
+- Very small categories cannot be divided evenly. The six-row example leaves validation empty for that reason.
 
-[MIT License](LICENSE)
+## Development
+
+```bash
+python -m pip install -e ".[dev]"
+pytest
+```
+
+## License
+
+[MIT](LICENSE)
